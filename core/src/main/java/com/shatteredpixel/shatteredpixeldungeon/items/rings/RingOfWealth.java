@@ -271,29 +271,41 @@ public class RingOfWealth extends Ring {
 		Item result;
 		//each upgrade increases depth used for calculating drops by 1
 		int floorset = (Dungeon.depth + level)/5;
-		switch (Random.Int(5)){
-			default: case 0: case 1:
+		int wandflag = 0;
+		switch (Random.Int(11)){
+			default: case 0: case 1: case 2: case 3:
 				Weapon w = Generator.randomWeapon(floorset, true);
 				if (!w.hasGoodEnchant() && Random.Int(10) < level)      w.enchant();
 				else if (w.hasCurseEnchant())                           w.enchant(null);
 				result = w;
 				break;
-			case 2:
+			case 4: case 5:
 				Armor a = Generator.randomArmor(floorset);
 				if (!a.hasGoodGlyph() && Random.Int(10) < level)        a.inscribe();
 				else if (a.hasCurseGlyph())                             a.inscribe(null);
 				result = a;
 				break;
-			case 3:
+			case 6: case 7:
 				result = Generator.randomUsingDefaults(Generator.Category.RING);
 				break;
-			case 4:
+			case 8: case 9:
 				result = Generator.random(Generator.Category.ARTIFACT);
+				break;
+			case 10:
+				wandflag = 1;
+				result = Generator.randomUsingDefaults(Generator.Category.WAND);
 				break;
 		}
 		//minimum level is 1/2/3/4/5/6 when ring level is 1/3/5/7/9/11
-		if (result.isUpgradable()){
+		//No upgrade for wand
+		if (result.isUpgradable() && wandflag < 1) {
 			int minLevel = (level+1)/2;
+			if (result.level() < minLevel){
+				result.level(minLevel);
+			}
+		} else if (result.isUpgradable() && wandflag == 1) {
+			// Wand always >= 2
+			int minLevel = 2;
 			if (result.level() < minLevel){
 				result.level(minLevel);
 			}

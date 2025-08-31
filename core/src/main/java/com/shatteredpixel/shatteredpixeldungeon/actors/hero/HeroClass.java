@@ -81,6 +81,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.ThrowingSt
 import com.shatteredpixel.shatteredpixeldungeon.journal.Catalog;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.watabou.utils.DeviceCompat;
+import com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfWealth;
 
 public enum HeroClass {
 
@@ -176,6 +177,11 @@ public enum HeroClass {
 		ThrowingStone stones = new ThrowingStone();
 		stones.identify().collect();
 
+		RingOfWealth ring = new RingOfWealth();
+		ring.upgrade( 2 );
+		ring.cursed = true;
+		ring.identify().collect();
+
 		Dungeon.quickslot.setSlot(0, stones);
 
 		if (hero.belongings.armor != null){
@@ -195,6 +201,11 @@ public enum HeroClass {
 		(hero.belongings.weapon = staff).identify();
 		hero.belongings.weapon.activate(hero);
 
+		RingOfWealth ring = new RingOfWealth();
+		ring.upgrade( 2 );
+		ring.cursed = true;
+		ring.identify().collect();
+
 		Dungeon.quickslot.setSlot(0, staff);
 
 		new ScrollOfUpgrade().identify();
@@ -211,6 +222,11 @@ public enum HeroClass {
 		ThrowingKnife knives = new ThrowingKnife();
 		knives.identify().collect();
 
+		RingOfWealth ring = new RingOfWealth();
+		ring.upgrade( 2 );
+		ring.cursed = true;
+		ring.identify().collect();
+
 		Dungeon.quickslot.setSlot(0, cloak);
 		Dungeon.quickslot.setSlot(1, knives);
 
@@ -223,6 +239,11 @@ public enum HeroClass {
 		(hero.belongings.weapon = new Gloves()).identify();
 		SpiritBow bow = new SpiritBow();
 		bow.identify().collect();
+		
+		RingOfWealth ring = new RingOfWealth();
+		ring.upgrade( 2 );
+		ring.cursed = true;
+		ring.identify().collect();
 
 		Dungeon.quickslot.setSlot(0, bow);
 
@@ -237,6 +258,11 @@ public enum HeroClass {
 
 		ThrowingSpike spikes = new ThrowingSpike();
 		spikes.quantity(2).identify().collect(); //set quantity is 3, but Duelist starts with 2
+
+		RingOfWealth ring = new RingOfWealth();
+		ring.upgrade( 2 );
+		ring.cursed = true;
+		ring.identify().collect();
 
 		Dungeon.quickslot.setSlot(0, hero.belongings.weapon);
 		Dungeon.quickslot.setSlot(1, spikes);
@@ -253,6 +279,11 @@ public enum HeroClass {
 		HolyTome tome = new HolyTome();
 		(hero.belongings.artifact = tome).identify();
 		hero.belongings.artifact.activate( hero );
+
+		RingOfWealth ring = new RingOfWealth();
+		ring.upgrade( 2 );
+		ring.cursed = true;
+		ring.identify().collect();
 
 		Dungeon.quickslot.setSlot(0, tome);
 

@@ -76,12 +76,12 @@ public class Hunger extends Buff implements Hero.Doom {
 
 			if (isStarving()) {
 
-				partialDamage += target.HT/1000f;
+				// partialDamage += target.HT/1000f;
 
-				if (partialDamage > 1){
-					target.damage( (int)partialDamage, this);
-					partialDamage -= (int)partialDamage;
-				}
+				// if (partialDamage > 1){
+				// 	target.damage( (int)partialDamage, this);
+				// 	partialDamage -= (int)partialDamage;
+				// }
 				
 			} else {
 
